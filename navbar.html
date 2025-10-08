@@ -1,0 +1,139 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Background Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Navbar */
+      nav {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: black;   /* Pure black background */
+        padding: 15px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* halka sa shadow */
+      }
+
+      /* Logo */
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo img {
+        width: 50px;
+        height: auto;
+      }
+
+      .logo span {
+        font-size: 22px;
+        font-weight: bold;
+        color: orange;
+      }
+
+      /* Nav Links */
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      nav ul li a {
+        position: relative;
+        text-decoration: none;
+        color: orange;
+        font-size: 18px;
+        font-weight: bold;
+        transition: color 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* Hover Effect */
+      nav ul li a:hover {
+        color: darkorange;
+      }
+
+      /* Underline Effect */
+      nav ul li a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 0;
+        height: 2px;
+        background-color: darkorange;
+        transition: width 0.3s ease;
+      }
+
+      nav ul li a:hover::after {
+        width: 100%;
+      }
+
+      /* Active Page Effect */
+      nav ul li a.active {
+        color: darkorange;
+      }
+      nav ul li a.active::after {
+        width: 100%;
+      }
+
+      /* User Icon */
+      .user-icon {
+        font-size: 20px;
+        color: orange;
+      }
+      .user-icon:hover {
+        color: darkorange;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <!-- Logo -->
+      <div class="logo">
+        <img src="logo.png" alt="GlamTrack Logo">
+      </div>
+
+      <!-- Navbar Links -->
+      <ul>
+        <li><a href="home.php">Home</a></li>
+        <li><a href="about.php">About</a></li>
+        <li><a href="services.php">Services</a></li>
+        <li><a href="gallery.php">Gallery</a></li>
+        <li><a href="appointment.php">Appointment</a></li>
+        <li><a href="contact us.php">Contact Us</a></li>
+        <li><a href="user_dashboard.php" title="User Dashboard"><i class="fas fa-user user-icon"></i></a></li>
+      </ul>
+    </nav>
+
+    <script>
+      const currentPage = window.location.pathname.split("/").pop();
+      const navLinks = document.querySelectorAll("nav ul li a");
+
+      navLinks.forEach(link => {
+        let linkPage = link.getAttribute("href");
+        if (linkPage === currentPage || (currentPage === "" && linkPage === "index.html")) {
+          link.classList.add("active");
+        }
+      });
+    </script>
+  </body>
+  </html>
